@@ -1,0 +1,26 @@
+{
+  "name": "my-coding-agent-skills",
+  "version": "0.0.1",
+  "description": "Dominic Sayers' personal coding-agent skills and working preferences",
+  "author": {
+    "name": "Dominic Sayers",
+    "email": "dominic@sayers.cc",
+    "url": "https://codeberg.org/dominicsayers"
+  },
+  "homepage": "https://codeberg.org/dominicsayers/my-coding-agent-skills",
+  "repository": "https://codeberg.org/dominicsayers/my-coding-agent-skills",
+  "license": "MIT",
+  "keywords": ["skills", "coding-agents"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "My Coding Agent Skills",
+    "shortDescription": "Dominic Sayers' reusable coding workflows.",
+    "longDescription": "Personal working preferences and hard-won coding procedures packaged as reusable Codex skills.",
+    "developerName": "Dominic Sayers",
+    "category": "Productivity",
+    "capabilities": [],
+    "defaultPrompt": [
+      "Use the relevant personal coding workflow for this task."
+    ]
+  }
+}

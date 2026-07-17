@@ -3,7 +3,7 @@
   "description": "Personal marketplace for Dominic Sayers' skills library",
   "owner": {
     "name": "Dominic Sayers",
-    "email": "dominic.sayers@tussell.com"
+    "email": "dominic@sayers.cc"
   },
   "plugins": [
     {
@@ -13,7 +13,7 @@
       "source": "./",
       "author": {
         "name": "Dominic Sayers",
-        "email": "dominic.sayers@tussell.com"
+        "email": "dominic@sayers.cc"
       }
     }
   ]

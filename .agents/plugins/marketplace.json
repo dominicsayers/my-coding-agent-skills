@@ -1,0 +1,21 @@
+{
+  "name": "my-coding-agent-skills",
+  "interface": {
+    "displayName": "My Coding Agent Skills"
+  },
+  "plugins": [
+    {
+      "name": "my-coding-agent-skills",
+      "source": {
+        "source": "url",
+        "url": "https://codeberg.org/dominicsayers/my-coding-agent-skills.git",
+        "ref": "main"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

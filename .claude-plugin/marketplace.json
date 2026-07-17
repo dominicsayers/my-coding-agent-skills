@@ -1,0 +1,20 @@
+{
+  "name": "my-coding-agent-skills",
+  "description": "Personal marketplace for Dominic Sayers' skills library",
+  "owner": {
+    "name": "Dominic Sayers",
+    "email": "dominic.sayers@tussell.com"
+  },
+  "plugins": [
+    {
+      "name": "my-coding-agent-skills",
+      "description": "Dominic Sayers' personal skills library: working preferences and hard-won procedures",
+      "version": "0.0.1",
+      "source": "./",
+      "author": {
+        "name": "Dominic Sayers",
+        "email": "dominic.sayers@tussell.com"
+      }
+    }
+  ]
+}

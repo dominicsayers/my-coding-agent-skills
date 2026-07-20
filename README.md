@@ -14,6 +14,7 @@ Dominic Sayers' personal skills library for coding agents. Skills here encode my
 | `rspec-stubbing` | Never `allow_any_instance_of`; stub the specific instance instead |
 | `shared-partial-blast-radius` | Before changing a shared partial's interface, verify every consumer view/presenter |
 | `mezmo-log-exports` | Time-zone, truncation and `/cable` quirks in Mezmo exports of production Heroku logs |
+| `no-em-dashes` | Never use em dashes in prose; use a semi-colon, colon, parentheses or hyphen-minus instead |
 
 ## Installation
 

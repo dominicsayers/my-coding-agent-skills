@@ -6,15 +6,22 @@ Dominic Sayers' personal skills library for coding agents. Skills here encode my
 
 | Skill | What it does |
 |-------|--------------|
-| `proposing-commits` | Dominic makes all commits himself — propose a commit message, never run `git commit` |
-| `slack-style` | Slack-bound text: links as `[title](url)`, never bare URLs; deliver paste-ready drafts |
-| `weeknotes` | Draft Friday technology weeknotes — half-length, non-technical executive audience |
-| `clickup-etiquette` | Merge-safe ClickUp description edits and the bug template |
-| `trustworthy-rspec-runs` | Don't trust a timeout-killed rspec summary — verify example counts against `--dry-run` |
-| `rspec-stubbing` | Never `allow_any_instance_of`; stub the specific instance instead |
-| `shared-partial-blast-radius` | Before changing a shared partial's interface, verify every consumer view/presenter |
-| `mezmo-log-exports` | Time-zone, truncation and `/cable` quirks in Mezmo exports of production Heroku logs |
-| `no-em-dashes` | Never use em dashes in prose; use a semi-colon, colon, parentheses or hyphen-minus instead |
+| `clickup-etiquette` | Merge-safe ClickUp task descriptions and the Tussell Bug template |
+| `codex-setup-guidance` | Set up and troubleshoot Codex plugins, MCP servers, connectors, OAuth, and the CLI |
+| `mezmo-log-exports` | Analyse Mezmo log exports without time-zone, truncation, or `/cable` traps |
+| `no-ai-attribution` | Never credit AI in Git or GitHub output |
+| `no-em-dashes` | Avoid em dashes in Dominic's prose |
+| `prefer-subagent-driven-development` | Prefer current-session subagent execution for approved plans |
+| `proposing-commits` | Leave Git changes unstaged; propose commits and other Git actions |
+| `review-first` | Conduct evidence-backed, read-only branch, PR, and diff reviews first |
+| `rspec-stubbing` | Stub specific instances, never `allow_any_instance_of` or `expect_any_instance_of` |
+| `rubocop-clean` | Keep Ruby changes green on RuboCop |
+| `safe-lint-autocorrection` | Apply only verified mechanical lint corrections |
+| `shared-partial-blast-radius` | Check every consumer before changing a shared Rails partial interface |
+| `slack-style` | Format Slack messages and preserve manual copy/paste markup |
+| `trustworthy-rspec-runs` | Verify RSpec completed before trusting its summary |
+| `weeknotes` | Draft concise Friday technology weeknotes for a non-technical executive audience |
+| `working-agreement-style` | Write consensual, approachable collaboration guidance |
 
 ## Installation
 

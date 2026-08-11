@@ -5,34 +5,38 @@ description: Draft Dominic's Friday technology weeknotes for Slack. Use when ask
 
 # Technology weeknotes
 
-Posted Fridays to Slack channel `C06RZ0RP8TZ`. Written for a **non-technical executive audience** — readers are executives, not engineers.
+Prepare Friday weeknotes for Slack channel `C06RZ0RP8TZ`. Write for a **non-technical executive audience**: readers are executives, not engineers.
 
 ## Length and tone
 
 - Roughly **half the length of a full activity digest** (~half a screen).
 - One short bullet per item; lead with the business outcome ("search is faster", "we found the cause of slow mornings"), not the mechanism.
 - **Drop** ticket/PR numbers, code paths, and query internals. Name colleagues and plain-English outcomes instead.
-- A light personal note at the end fits the style (à la Parkrun knee).
+- End with a light personal note when it fits the established style (for example, a Parkrun knee).
+
+## Calibrate
+
+Before researching the week, read the three most recent technology weeknotes posted by Dominic in Slack channel `C06RZ0RP8TZ` (`#smt-2`). Use only the final posted, user-revised messages as the editorial reference. Compare their tone, length, bullet density, links, and personal sign-off. Keep previous weeknotes separate from the current week's evidence and do not use them to support new claims.
 
 ## Sources
 
-Gather the week's evidence from Dominic's **Slack activity, Notion activity, and ClickUp activity**, plus git/GitHub history where useful.
+Gather the current week's evidence from Dominic's **Slack activity, sent-email activity, Notion activity, ClickUp activity, and Rollbar activity**, plus git/GitHub history where useful. Use each available source; do not assume every connector is available.
 
 ## Structure
 
 ```
 *Technology weeknotes YYYY-MM-DD*
 
-*Engineering & architecture*
+*🛠️ Engineering & architecture*
 - ...
 
-*People & process*
+*🤝 People & process*
 - ...
 
-*Technology & infrastructure*
+*☁️ Technology & infrastructure*
 - ...
 ```
 
 ## Delivery
 
-Deliver paste-ready Slack text (links as `[title](url)` — see the `slack-style` skill). Dominic edits and posts it himself — **do not post it**.
+Deliver paste-ready Slack text (links as `[descriptive title](url)`; see the `slack-style` skill). Dominic edits and posts it himself. **Do not post it**.

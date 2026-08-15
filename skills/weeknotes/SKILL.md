@@ -13,6 +13,7 @@ Prepare Friday weeknotes for Slack channel `C06RZ0RP8TZ`. Write for a **non-tech
 - One short bullet per item; lead with the business outcome ("search is faster", "we found the cause of slow mornings"), not the mechanism.
 - **Drop** ticket/PR numbers, code paths, and query internals. Name colleagues and plain-English outcomes instead.
 - End with a light personal note when it fits the established style (for example, a Parkrun knee).
+- Mark every bullet with `*` followed by a space (`* Like this`), never `•`: Slack's renderer only turns `*` (or `-`) at the start of a line into a real bullet, so a `•` character shows up as a plain, unbulleted line.
 
 ## Calibrate
 
@@ -28,13 +29,13 @@ Gather the current week's evidence from Dominic's **Slack activity, sent-email a
 *Technology weeknotes YYYY-MM-DD*
 
 *🛠️ Engineering & architecture*
-- ...
+* ...
 
 *🤝 People & process*
-- ...
+* ...
 
 *☁️ Technology & infrastructure*
-- ...
+* ...
 ```
 
 ## Delivery

@@ -9,7 +9,7 @@
     {
       "name": "my-coding-agent-skills",
       "description": "Dominic Sayers' personal skills library: working preferences and hard-won procedures",
-      "version": "0.0.6",
+      "version": "0.0.7",
       "source": "./",
       "author": {
         "name": "Dominic Sayers",

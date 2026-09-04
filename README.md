@@ -5,9 +5,10 @@ Dominic Sayers' personal skills library for coding agents. Skills here encode my
 ## Skills
 
 | Skill | What it does |
-|-------|--------------|
+| --- | --- |
 | `clickup-etiquette` | Merge-safe ClickUp task descriptions and the Tussell Bug template |
 | `codex-setup-guidance` | Set up and troubleshoot Codex plugins, MCP servers, connectors, OAuth, and the CLI |
+| `markdownlint-clean` | Keep Markdown documents clean on markdownlint |
 | `mezmo-log-exports` | Analyse Mezmo log exports without time-zone, truncation, or `/cable` traps |
 | `no-ai-attribution` | Never credit AI in Git or GitHub output |
 | `no-em-dashes` | Avoid em dashes in Dominic's prose |
@@ -36,6 +37,7 @@ claude plugin install \
 ```
 
 ### Codex
+
 ```shell
 codex plugin marketplace add \
   https://codeberg.org/dominicsayers/my-coding-agent-skills.git \

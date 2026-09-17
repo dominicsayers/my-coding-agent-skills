@@ -9,7 +9,8 @@ Dominic Sayers' personal skills library for coding agents. Skills here encode my
 | `clickup-etiquette` | Merge-safe ClickUp task descriptions and the Tussell Bug template |
 | `codex-setup-guidance` | Set up and troubleshoot Codex plugins, MCP servers, connectors, OAuth, and the CLI |
 | `markdownlint-clean` | Keep Markdown documents clean on markdownlint |
-| `mezmo-log-exports` | Analyse Mezmo log exports without time-zone, truncation, or `/cable` traps |
+| `metabase-databases` | Database IDs and quirks for querying Tussell's production Postgres via Metabase |
+| `mezmo-log-exports` | Analyse Mezmo logs (exports and the MCP server) without time-zone, truncation, or `/cable` traps |
 | `no-ai-attribution` | Never credit AI in Git or GitHub output |
 | `no-em-dashes` | Avoid em dashes in Dominic's prose |
 | `prefer-subagent-driven-development` | Prefer current-session subagent execution for approved plans |

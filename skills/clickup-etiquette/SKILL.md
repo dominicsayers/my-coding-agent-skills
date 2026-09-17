@@ -1,6 +1,6 @@
 ---
 name: clickup-etiquette
-description: Dominic's rules for writing to ClickUp — merge-safe description edits and the Tussell Bug template. Use when creating or updating ClickUp tasks or task descriptions (complements the team clickup skill, which covers tool mechanics).
+description: Dominic's rules for writing to ClickUp — merge-safe description edits and his organisation's Bug template. Use when creating or updating ClickUp tasks or task descriptions (complements the team clickup skill, which covers tool mechanics).
 ---
 
 # ClickUp etiquette
@@ -18,7 +18,7 @@ Always:
 
 ## Bug ticket template
 
-Use this structure for bug tickets (from Tussell's Bug template), with `task_type: Bug`. Section headings are Heading 3 (`###`) in `markdown_description`, not bold text — even though the Bug template itself renders them as bold:
+Use this structure for bug tickets (from Dominic's organisation's Bug template), with `task_type: Bug`. Section headings are Heading 3 (`###`) in `markdown_description`, not bold text — even though the Bug template itself renders them as bold:
 
 ```markdown
 ### Issue Description
@@ -40,7 +40,7 @@ Use this structure for bug tickets (from Tussell's Bug template), with `task_typ
 (affected users, URLs, error codes; implementation plans go here)
 ```
 
-Custom fields to set when known: App (Barbican/Harvester/...), Bug Type (Functional/UX/Operational), Environment (Production/Staging), Impact on Customers (Critical→None), Type dropdown (Story/Spike/Task/Bug/...).
+Custom fields to set when known: App (your product names), Bug Type (Functional/UX/Operational), Environment (Production/Staging), Impact on Customers (Critical→None), Type dropdown (Story/Spike/Task/Bug/...).
 
 For non-bug task types, ask Dominic for an example task to copy — don't invent a structure.
 

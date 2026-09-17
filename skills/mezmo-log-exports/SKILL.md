@@ -1,11 +1,11 @@
 ---
 name: mezmo-log-exports
-description: Quirks of analysing production Heroku logs via Mezmo, both `.jsonl.gz` exports and the Mezmo MCP server. Use when investigating production-barbican logs, slow-request reports, or any Mezmo query.
+description: Quirks of analysing production Heroku logs via Mezmo, both `.jsonl.gz` exports and the Mezmo MCP server. Use when investigating production Heroku logs, slow-request reports, or any Mezmo query.
 ---
 
 # Mezmo log exports
 
-Heroku logs for production-barbican are exported via Mezmo as `.jsonl.gz` files. Dominic downloads them on Windows; access via `/mnt/c/...` or `/mnt/d/...` in WSL. Logs are also queryable live via the Mezmo MCP server (`mcp.mezmo.com`).
+Heroku logs for Dominic's production app are exported via Mezmo as `.jsonl.gz` files. Dominic downloads them on Windows; access via `/mnt/c/...` or `/mnt/d/...` in WSL. Logs are also queryable live via the Mezmo MCP server (`mcp.mezmo.com`).
 
 ## Quirks that produce wrong or truncated analyses
 
@@ -20,5 +20,5 @@ Heroku logs for production-barbican are exported via Mezmo as `.jsonl.gz` files.
 
 ## Mezmo MCP quirks
 
-- **Always filter by host**, e.g. `host:production-barbican` / `host:staging-barbican` (raw fields are `_host`/`_app`). A bare keyword search blends production and staging, and staging can run the same background jobs continuously at far higher volume — an unfiltered search once showed a job at ~46-49k lines/hour when production's real volume was a tiny fraction of that.
+- **Always filter by host**, e.g. `host:production-<app>` / `host:staging-<app>` (raw fields are `_host`/`_app`). A bare keyword search blends production and staging, and staging can run the same background jobs continuously at far higher volume — an unfiltered search once showed a job at ~46-49k lines/hour when production's real volume was a tiny fraction of that.
 - **`deduplicate_logs_time_range` (and likely its siblings) template-normalise messages before deduping** — a "count" on one example line can represent occurrences of the same message *shape* with different embedded numbers (e.g. "importing 36 notices" showing count 60 across a run that actually logged "importing 50 notices" 59 times and "importing 36 notices" once). Don't read the displayed example's literal number as the count's meaning; narrow the time window tightly and cross-check with a second query before trusting an exact figure. It also returns nothing for windows under ~30-60 seconds even when data exists — use at least 1 minute.

@@ -10,7 +10,7 @@ Choose the subagent-driven current-session path by default when an implementatio
 ## Mode selection
 
 1. Choose the current-session subagent-driven mode by default for an approved implementation plan.
-2. Invoke `tussell-powers:subagent-driven-development` as the canonical execution and review procedure. Retain its independent specification and quality review checkpoints.
+2. If Dominic's organisation provides its own `subagent-driven-development` skill, invoke it as the canonical execution and review procedure. Retain its independent specification and quality review checkpoints.
 3. Use another execution mode only when Dominic explicitly asks for it or the work is unsuitable for independently reviewed tasks. State the reason when making that exception.
 
 Treat this as Dominic's personal execution preference, not a team-wide rule.

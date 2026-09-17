@@ -18,28 +18,37 @@ Always:
 
 ## Bug ticket template
 
-Use this structure for bug tickets (from Tussell's Bug template), with `task_type: Bug`:
+Use this structure for bug tickets (from Tussell's Bug template), with `task_type: Bug`. Section headings are Heading 3 (`###`) in `markdown_description`, not bold text — even though the Bug template itself renders them as bold:
 
-```
-**Issue Description**
+```markdown
+### Issue Description
 (what broke, regression?, deterministic or intermittent, links/screenshots)
 
-**Impact / Cost of Delay**
+### Impact / Cost of Delay
 (severity, what happens if unfixed)
 
-**Is there a workaround?**
+### Is there a workaround?
 
-**Expected Behaviour**
+### Expected Behaviour
 (full acceptance criteria as a bullet list — not just "it is fixed")
 
-**Steps to Replicate**
+### Steps to Replicate
 
-**Screenshots/Videos**
+### Screenshots/Videos
 
-**Additional Info**
+### Additional Info
 (affected users, URLs, error codes; implementation plans go here)
 ```
 
 Custom fields to set when known: App (Barbican/Harvester/...), Bug Type (Functional/UX/Operational), Environment (Production/Staging), Impact on Customers (Critical→None), Type dropdown (Story/Spike/Task/Bug/...).
 
 For non-bug task types, ask Dominic for an example task to copy — don't invent a structure.
+
+## Connector limitations
+
+The ClickUp MCP connector has gaps worth planning around:
+
+- **No comment edit or delete.** Corrections to an existing comment must be handed to Dominic as paste-ready text for him to edit manually. When he pastes, check afterwards for leftovers — originals surviving alongside replacements, or literal `~~` tildes instead of real strikethrough.
+- **`get_task_comments` strips formatting**, returning plain text — applied strikethrough/bold can't be verified via the API, only content duplication and literal markdown characters can.
+- **Story points aren't exposed.** They're not in task payloads, and the "Effort" custom field is a separate, mostly unused number field. Ask Dominic for the value when pointing matters.
+- **Embedded tables in comments come back as the literal string `"undefined"`** via the API — don't wholesale paste over a comment containing one.

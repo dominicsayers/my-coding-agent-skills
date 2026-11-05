@@ -66,6 +66,8 @@ module RetrySchedule
 end
 ```
 
+Write the class methods in the style the repo's RuboCop config enforces. `def self.for` is the default above, but where `Style/ClassMethodsDefinitions` prefers `class << self`, keep a `class << self` block inside the module. Converting a class that has one is then a one-word change from `class` to `module`.
+
 If you later want state, a subclass or a test double for it, that is the signal to turn it into an instantiable class.
 
 ## Other uses of a module

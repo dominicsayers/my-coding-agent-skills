@@ -17,7 +17,7 @@ Never write a class that is never instantiated. It is a module in disguise: Rubo
 When the code does work on inputs, has collaborators, or may grow state, default to an instantiable class, even if it only needs one method today. A module of class methods (or `module_function`) can't hold instance state, can't be subclassed, and is harder to stub or double in tests because there's no instance to substitute.
 
 ```ruby
-# Avoid
+# Avoid: behavior that wants an object, held in a module
 module InvoiceCalculator
   module_function
 
@@ -58,15 +58,17 @@ end
 
 # Prefer
 module RetrySchedule
+  module_function
+
   SCHEDULES = { worker: [1].freeze, web: [0.25, 1].freeze }.freeze
 
-  def self.for(role)
+  def for(role)
     SCHEDULES.fetch(role)
   end
 end
 ```
 
-Write the class methods in the style the repo's RuboCop config enforces. `def self.for` is the default above, but where `Style/ClassMethodsDefinitions` prefers `class << self`, keep a `class << self` block inside the module. Converting a class that has one is then a one-word change from `class` to `module`.
+Default to `module_function` for a module of functions. Follow the repo's enforced RuboCop style if it differs: `extend self` where `Style/ModuleFunction` is enabled with `extend_self`, or a `class << self` block where `Style/ClassMethodsDefinitions` rejects `def self.`.
 
 If you later want state, a subclass or a test double for it, that is the signal to turn it into an instantiable class.
 

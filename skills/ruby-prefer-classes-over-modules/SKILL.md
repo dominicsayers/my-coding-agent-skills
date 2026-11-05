@@ -1,13 +1,20 @@
 ---
 name: ruby-prefer-classes-over-modules
-description: When writing new Ruby code, prefer an instantiable class over a module for anything that holds behavior. Use when designing a new Ruby object, service, or utility, or when tempted to reach for `module_function` or a module of class methods.
+description: When writing new Ruby code, use an instantiable class for an object that does work or holds state, and a module for something that is never instantiated (constants with a lookup, pure helper functions). Use when designing a new Ruby object, service, or utility, or when a class has only class methods or a `class << self` block.
 ---
 
-# Prefer instantiable classes over modules
+# Instantiable classes for objects, modules for what is never instantiated
 
-When writing new Ruby code, default to an instantiable class rather than a module for anything that carries behavior, not just data.
+Decide by what the code is:
 
-A module of class methods (or `module_function`) can't hold instance state, can't be subclassed, and is harder to stub or double in tests because there's no instance to substitute. A plain class avoids all three problems for free, even for something that today only needs one method.
+- **An object that does work** (takes inputs, has collaborators, may grow state, may need a test double): write an instantiable class and call it through `new`.
+- **A lookup or a set of pure helpers** (constants plus accessors, functions with no inputs worth holding): write a module.
+
+Never write a class that is never instantiated. It is a module in disguise: RuboCop's `Style/StaticClass` flags it and reviewers do too.
+
+## Prefer an instantiable class for behavior
+
+When the code does work on inputs, has collaborators, or may grow state, default to an instantiable class, even if it only needs one method today. A module of class methods (or `module_function`) can't hold instance state, can't be subclassed, and is harder to stub or double in tests because there's no instance to substitute.
 
 ```ruby
 # Avoid
@@ -31,12 +38,40 @@ class InvoiceCalculator
 end
 ```
 
-## When a module is still the right tool
+Reach for a class whenever the code is going to do something on its own behalf, even if it's only ever instantiated once per call site. A class-level entry point that builds and runs an instance (`def self.call(...) = new(...).call`) still counts as instantiated.
 
-This preference is about objects that hold behavior, not every use of `module`. Modules remain correct for:
+## Use a module when nothing is ever instantiated
 
-- **Namespacing** (`module Billing; class Invoice; end; end`) — no behavior of its own.
+If every call goes through the class itself and an instance would add nothing, make it a module. Typical cases are constants with a lookup method, and pure helper functions that need no state, subclass or test double.
+
+```ruby
+# Avoid: a class that is never instantiated
+class RetrySchedule
+  SCHEDULES = { worker: [1].freeze, web: [0.25, 1].freeze }.freeze
+
+  class << self
+    def for(role)
+      SCHEDULES.fetch(role)
+    end
+  end
+end
+
+# Prefer
+module RetrySchedule
+  SCHEDULES = { worker: [1].freeze, web: [0.25, 1].freeze }.freeze
+
+  def self.for(role)
+    SCHEDULES.fetch(role)
+  end
+end
+```
+
+If you later want state, a subclass or a test double for it, that is the signal to turn it into an instantiable class.
+
+## Other uses of a module
+
+Modules also remain correct for:
+
+- **Namespacing** (`module Billing; class Invoice; end; end`), which has no behavior of its own.
 - **Mixins** meant to be `include`d or `extend`ed into other classes, where sharing the same method across unrelated classes is the point.
 - **Constants-only** containers.
-
-Reach for a class whenever the code is going to do something on its own behalf, even if it's only ever instantiated once per call site.

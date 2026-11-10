@@ -12,6 +12,7 @@ Dominic Sayers' personal skills library for coding agents. Skills here encode my
 | `clickup-etiquette` | Merge-safe ClickUp task descriptions and an organisation's Bug template |
 | `codex-setup-guidance` | Set up and troubleshoot Codex plugins, MCP servers, connectors, OAuth, and the CLI |
 | `commit-message-not-comments` | Put explanations in commit messages; keep inline comments short and rare |
+| `github-paste-ready-markdown` | Give GitHub-bound text as raw Markdown in a fenced block so copy and paste keeps the source |
 | `markdownlint-clean` | Keep Markdown documents clean on markdownlint |
 | `metabase-cross-system-quirks` | Footguns when cross-referencing related production databases via Metabase |
 | `mezmo-log-exports` | Analyse Mezmo logs (exports and the MCP server) without time-zone, truncation, or `/cable` traps |

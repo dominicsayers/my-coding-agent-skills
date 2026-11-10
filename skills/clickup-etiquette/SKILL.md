@@ -50,5 +50,5 @@ The ClickUp MCP connector has gaps worth planning around:
 
 - **No comment edit or delete.** Corrections to an existing comment must be handed to Dominic as paste-ready text for him to edit manually. When he pastes, check afterwards for leftovers — originals surviving alongside replacements, or literal `~~` tildes instead of real strikethrough.
 - **`get_task_comments` strips formatting**, returning plain text — applied strikethrough/bold can't be verified via the API, only content duplication and literal markdown characters can.
-- **Story points aren't exposed.** They're not in task payloads, and the "Effort" custom field is a separate, mostly unused number field. Ask Dominic for the value when pointing matters.
+- **Story points are readable but not writable.** `clickup_get_task` doesn't show them, but the operator tool does: `clickup_execute_operator` with model `task`, operator `get_many`, and a JMESPath query on `data.sprint_points` (null when unset). Nothing can set them, so give Dominic a table to apply by hand. The "Effort" custom field is a separate, mostly unused number field; don't use it for points.
 - **Embedded tables in comments come back as the literal string `"undefined"`** via the API — don't wholesale paste over a comment containing one.

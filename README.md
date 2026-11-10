@@ -6,6 +6,7 @@ Dominic Sayers' personal skills library for coding agents. Skills here encode my
 
 | Skill | What it does |
 | --- | --- |
+| `check-before-claiming-absence` | Run a positive check before saying a tool, setting, or resource is missing or unexplained |
 | `clickup-etiquette` | Merge-safe ClickUp task descriptions and an organisation's Bug template |
 | `codex-setup-guidance` | Set up and troubleshoot Codex plugins, MCP servers, connectors, OAuth, and the CLI |
 | `commit-message-not-comments` | Put explanations in commit messages; keep inline comments short and rare |

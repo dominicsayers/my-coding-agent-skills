@@ -14,7 +14,7 @@ Dominic Sayers' personal skills library for coding agents. Skills here encode my
 | `metabase-cross-system-quirks` | Footguns when cross-referencing related production databases via Metabase |
 | `mezmo-log-exports` | Analyse Mezmo logs (exports and the MCP server) without time-zone, truncation, or `/cable` traps |
 | `no-ai-attribution` | Never credit AI in Git or GitHub output |
-| `no-em-dashes` | Avoid em dashes in Dominic's prose |
+| `no-em-dashes` | Avoid em dashes in anything drafted for Dominic, including inside code fences and tables |
 | `prefer-subagent-driven-development` | Prefer current-session subagent execution for approved plans |
 | `proposing-commits` | Leave Git changes unstaged; propose commits and other Git actions |
 | `review-first` | Conduct evidence-backed, read-only branch, PR, and diff reviews first |

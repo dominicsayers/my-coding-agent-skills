@@ -1,13 +1,13 @@
 ---
 name: shared-partial-blast-radius
-description: Checklist before changing a shared Rails view partial's interface — enumerate every view that renders it and verify each context provides what the partial now needs. Use when editing a partial rendered from more than one view.
+description: Checklist before changing a shared Rails view partial's interface. Enumerate every view that renders it and verify each context provides what the partial now needs. Use when editing a partial rendered from more than one view.
 ---
 
 # Shared partial blast radius
 
 ## The rule
 
-Before changing what a shared view partial depends on — e.g. switching it to call a new `@presenter.foo` or helper method — enumerate **every** view that renders it and confirm each one's context (presenter, ivars) provides that method. Otherwise some consumers 500 at render time, and only a feature test (or production) catches it.
+Before changing what a shared view partial depends on (e.g. switching it to call a new `@presenter.foo` or helper method), enumerate **every** view that renders it and confirm each one's context (presenter, ivars) provides that method. Otherwise some consumers 500 at render time, and only a feature test (or production) catches it.
 
 ## The checklist
 
@@ -22,4 +22,4 @@ Before changing what a shared view partial depends on — e.g. switching it to c
 
 ## Why this bites in a presenter-per-view codebase
 
-A codebase that pairs one presenter per view but **reuses partials across views** turns a partial's interface into an implicit contract across several presenters. Adding a method to one presenter fixes one page and leaves the siblings broken — e.g. a `_row_data` partial rendered by three different index views, each backed by a different presenter class.
+A codebase that pairs one presenter per view but **reuses partials across views** turns a partial's interface into an implicit contract across several presenters. Adding a method to one presenter fixes one page and leaves the siblings broken (e.g. a `_row_data` partial rendered by three different index views, each backed by a different presenter class).

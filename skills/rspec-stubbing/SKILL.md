@@ -1,6 +1,6 @@
 ---
 name: rspec-stubbing
-description: Stubbing rules for RSpec specs — never use allow_any_instance_of or expect_any_instance_of; how to stub an object constructed inside the code under test. Use when writing or editing specs that need stubs.
+description: "Stubbing rules for RSpec specs: never use allow_any_instance_of or expect_any_instance_of; how to stub an object constructed inside the code under test. Use when writing or editing specs that need stubs."
 ---
 
 # RSpec stubbing rules

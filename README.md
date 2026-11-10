@@ -55,6 +55,6 @@ Skills are namespaced `my-coding-agent-skills:<name>` once installed.
 ## Conventions
 
 - One skill per directory: `skills/<name>/SKILL.md` with `name` and `description` frontmatter.
-- The `description` is what triggers the skill — state *when to use it*, not just what it contains.
+- The `description` is what triggers the skill: state *when to use it*, not just what it contains.
 - Skills that overlap with team skills (e.g. `rspec-let`, `rubocop-todo-check`, `clickup`) are not duplicated here; personal skills only add what the team versions don't cover.
-- Environment facts and evolving project state (ClickHouse servers, devcontainer quirks, tool setups) stay in the agent's session memory, not here — skills are for stable, reusable procedures.
+- Environment facts and evolving project state (ClickHouse servers, devcontainer quirks, tool setups) stay in the agent's session memory, not here; skills are for stable, reusable procedures.

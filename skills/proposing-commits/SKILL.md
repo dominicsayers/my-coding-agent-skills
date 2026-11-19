@@ -1,11 +1,11 @@
 ---
 name: proposing-commits
-description: "Dominic performs all Git operations himself by default, not only commits. Use whenever a logical unit of work is complete or a Git operation would normally stage, commit, publish, rewrite history, or change branches: leave changes unstaged and propose the next step instead."
+description: "Dominic makes his own commits, rebases, merges, and pushes. Use whenever a logical unit of work is complete or you are about to run git commit, git rebase, git merge, or git push: leave the changes uncommitted and propose the next step instead. Other Git commands (add, stash, switch, checkout, pull, and the like) are fine to run."
 ---
 
 # Proposing commits by default
 
-Dominic performs Git operations himself by default. Leave changes unstaged and uncommitted, and propose the next step.
+Dominic runs `git commit`, `git rebase`, `git merge`, and `git push` himself by default. Leave changes uncommitted and propose the next step.
 
 ## What to do instead
 
@@ -18,25 +18,29 @@ When a logical unit of work is complete:
 5. Omit AI attribution (see `no-ai-attribution`).
 6. If the checked-out branch is `main` or another shared branch, or is a different change's branch, say so and name the branch you would commit on.
 
-## Read-only commands are always fine
+## Other Git commands are fine
 
-`status`, `log`, `diff`, `show`, `blame`, `fetch`, and listing branches or tags need no permission. Anything that changes the index, the working tree, a ref, or a remote is an operation: `add` (including `add -N`), `stash`, `switch`, `checkout`, `worktree add`, `pull`, `merge`, `reset`, `restore`, `clean`.
+Only commit, rebase, merge, and push need his go-ahead. Run the rest as the work needs, without asking:
 
-When a check would normally touch the index, find another way. For example, `git diff --no-index --check /dev/null <file>` reports whitespace problems in an untracked file without staging it. It exits 1 even when the file is clean, so read its output, not its exit status.
+- Read-only commands: `status`, `log`, `diff`, `show`, `blame`, `fetch`, and listing branches or tags.
+- Working-tree and index commands: `add`, `stash` and `stash pop`, `restore`, and `checkout` of a file. Use them for example to compare against a baseline or to undo noise your own test runs caused, such as a regenerated schema file.
+- Branch commands: `switch`, `checkout`, creating a branch, `pull`, and `worktree add`.
+
+Before discarding changes, check that they are yours (`git diff`). Do not discard work Dominic made. `reset --hard` and `clean` destroy uncommitted work, so confirm first.
 
 ## A go-ahead covers one operation on one change
 
-- Unless Dominic explicitly asks in the current task, never commit, amend, push, tag, switch branches, check out, rebase, or open a PR.
-- When he does ask ("make those commits", "fix up that commit"), do that operation for that change. If he asks to stage files, stage only the named files.
-- The go-ahead does not cover follow-on operations such as a force-push, a rebase, a branch switch, or a second fix. Check back before escalating, even in the middle of a task.
+- Unless Dominic explicitly asks in the current task, never commit, amend, merge, rebase, push, tag, or open a PR.
+- When he does ask ("make those commits", "fix up that commit"), do that operation for that change.
+- The go-ahead does not cover follow-on operations such as a force-push, a rebase, or a second fix. Check back before escalating, even in the middle of a task.
 - It does not carry to the next change, even later in the same session. Go back to suggest-only for the next logical change.
 - Treat `git commit --amend` and `git commit -a` as commits.
 - Never push, tag, or open a PR unless the request itself says so. Dominic pushes.
 
 ## Branches
 
-- Until Dominic asks you to commit, do not create or switch branches. Edits stay uncommitted on the current branch.
-- When he asks you to commit and you are on `main` or another shared branch, create a feature branch for the commit, name it in the reply, and commit there. This follows Claude Code's own default of branching first on the default branch, and it applies only at the moment of an explicit commit request.
+- You may create or switch branches when the work needs it. Edits stay uncommitted until he asks you to commit.
+- When he asks you to commit and you are on `main` or another shared branch, create a feature branch for the commit, name it in the reply, and commit there. This follows Claude Code's own default of branching first on the default branch.
 - If the change does not belong on the checked-out feature branch (for example it is a separate PR), say so and propose where it should go: a new branch off `main`, or stacked on the current branch. Do not guess.
 
 ## Rewriting history on feature branches
@@ -51,5 +55,5 @@ Dominic routinely rewrites history on his own feature branches. Interactive reba
 
 ## Recovery and blocked commands
 
-- In the middle of a conflict or rebase, do not run `rebase --abort`, `--continue`, or `--skip`, `merge --abort`, `reset`, or `checkout -- <file>` unprompted. Diagnose, explain, and propose the exact commands.
+- In the middle of a conflict during a rebase or merge, do not run `rebase --abort`, `--continue`, or `--skip`, or `merge --abort`, unprompted. Diagnose, explain, and propose the exact commands.
 - If the harness blocks a Git command (it can refuse `git commit --amend` on a pushed commit, for example), do not work around it. Write the corrected message to a file and hand over the exact commands for Dominic to run.

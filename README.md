@@ -19,7 +19,7 @@ Dominic Sayers' personal skills library for coding agents. Skills here encode my
 | `no-ai-attribution` | Never credit AI in Git or GitHub output |
 | `no-em-dashes` | Avoid em dashes in anything drafted for Dominic, including inside code fences and tables |
 | `prefer-subagent-driven-development` | Prefer current-session subagent execution for approved plans |
-| `proposing-commits` | Leave Git changes unstaged; propose commits and other Git actions |
+| `proposing-commits` | Propose commits, rebases, merges, and pushes instead of running them; other Git commands are fine |
 | `review-first` | Conduct evidence-backed, read-only branch, PR, and diff reviews first |
 | `rspec-stubbing` | Stub specific instances, never `allow_any_instance_of` or `expect_any_instance_of` |
 | `rubocop-clean` | Keep Ruby changes green on RuboCop |

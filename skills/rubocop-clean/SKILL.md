@@ -1,9 +1,11 @@
 ---
 name: rubocop-clean
-description: All Ruby code changes must be green on RuboCop before being considered done, with no offenses introduced. Use after making any Ruby change, in any of Dominic's personal Ruby projects.
+description: All Ruby code changes must be green on RuboCop before being considered done, with no offenses introduced. Use after making any Ruby change. In repos with a .rubocop_todo.yml (Tussell Barbican, Harvester), also load tussell-powers:rubocop-todo-check and lint with BYPASS_RUBOCOP_TODO=true.
 ---
 
 # RuboCop must be green
+
+**First check the repo.** If it has a `.rubocop_todo.yml` (Tussell's Barbican and Harvester do), a plain `bundle exec rubocop` run is not enough: the todo hides offences on new lines in already-excluded files, and CI reports them. Load `tussell-powers:rubocop-todo-check` and run `BYPASS_RUBOCOP_TODO=true bundle exec rubocop <changed files>` instead. The rest of this skill applies to repos without a todo file.
 
 Every Ruby code change must pass RuboCop cleanly, no offenses introduced, before it's considered done.
 

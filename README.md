@@ -22,7 +22,7 @@ Dominic Sayers' personal skills library for coding agents. Skills here encode my
 | `proposing-commits` | Propose commits, rebases, merges, and pushes instead of running them; other Git commands are fine |
 | `review-first` | Conduct evidence-backed, read-only branch, PR, and diff reviews first |
 | `rspec-stubbing` | Stub specific instances, never `allow_any_instance_of` or `expect_any_instance_of` |
-| `rubocop-clean` | Keep Ruby changes green on RuboCop |
+| `rubocop-clean` | Keep Ruby changes green on RuboCop; in repos with a todo file, lint with the todo bypassed |
 | `safe-lint-autocorrection` | Apply only verified mechanical lint corrections |
 | `shared-partial-blast-radius` | Check every consumer before changing a shared Rails partial interface |
 | `slack-style` | Format Slack messages and preserve manual copy/paste markup |

@@ -20,6 +20,7 @@ Dominic Sayers' personal skills library for coding agents. Skills here encode my
 | `no-em-dashes` | Avoid em dashes in anything drafted for Dominic, including inside code fences and tables |
 | `prefer-subagent-driven-development` | Prefer current-session subagent execution for approved plans |
 | `proposing-commits` | Propose commits, rebases, merges, and pushes instead of running them; other Git commands are fine |
+| `release-announcement-shape` | Reformat `bin/unreleased` output into the preferred Slack release announcement: tidy titles, grouped under Features and Maintenance/security |
 | `review-first` | Conduct evidence-backed, read-only branch, PR, and diff reviews first |
 | `rspec-stubbing` | Stub specific instances, never `allow_any_instance_of` or `expect_any_instance_of` |
 | `rubocop-clean` | Keep Ruby changes green on RuboCop; in repos with a todo file, lint with the todo bypassed |

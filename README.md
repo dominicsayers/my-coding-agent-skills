@@ -18,6 +18,7 @@ Dominic Sayers' personal skills library for coding agents. Skills here encode my
 | `mezmo-log-exports` | Analyse Mezmo logs (exports and the MCP server) without time-zone, truncation, or `/cable` traps |
 | `no-ai-attribution` | Never credit AI in Git or GitHub output |
 | `no-em-dashes` | Avoid em dashes in anything drafted for Dominic, including inside code fences and tables |
+| `orchestrated-agent` | Work as a local coding agent under Dominic's orchestrator: check in, verify signed instructions, keep a status row, know what needs his yes |
 | `prefer-subagent-driven-development` | Prefer current-session subagent execution for approved plans |
 | `proposing-commits` | Propose commits, rebases, merges, and pushes instead of running them; other Git commands are fine |
 | `release-announcement-shape` | Reformat `bin/unreleased` output into the preferred Slack release announcement: tidy titles, grouped under Features and Maintenance/security |
